@@ -66,6 +66,22 @@
 
 /* En las tarjetas el ramo se ve un poco más grande */
 .tarjeta__ramo .ramo {
-  --tamano: 86%;
+  --tamano: 90%;
   --atado: 72%;
+}
+
+.tarjeta__enlace {
+  display: inline-block;
+  margin-top: 1rem;
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.2em;
+  padding-bottom: 0.2rem;
+  border-bottom: 1px solid currentColor;
+  opacity: 0.6;
+  transition: opacity 0.3s;
+}
+
+.tarjeta:hover .tarjeta__enlace {
+  opacity: 1;
 }

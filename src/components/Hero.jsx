@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import { Link } from 'react-router'
 import './Hero.css'
 
 function Hero() {
@@ -32,9 +33,9 @@ function Hero() {
 
         <div className="hero__pie">
           <p className="hero__lema">Flores de temporada que hablan por ti.</p>
-          <a href="#disena" className="boton boton--claro">
+          <Link to="/disena" className="boton boton--claro">
             Diseña tu ramo
-          </a>
+          </Link>
         </div>
       </div>
     </section>

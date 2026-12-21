@@ -1,12 +1,13 @@
 import { useState } from 'react'
+import { useNavigate } from 'react-router'
 import flores from '../data/flores'
 import Ramo from './Ramo'
 import './Disena.css'
 
 const LAZOS = [
-  { nombre: 'Burdeos', color: '#640017' },
-  { nombre: 'Oliva', color: '#5a5e27' },
-  { nombre: 'Crema', color: '#efefc9' },
+  { nombre: 'Burdeos', color: '#640017', imagen: '/lazos/lazo-burdeos.webp' },
+  { nombre: 'Oliva', color: '#5a5e27', imagen: '/lazos/lazo-oliva.webp' },
+  { nombre: 'Crema', color: '#efefc9', imagen: '/lazos/lazo-crema.webp' },
 ]
 const MAX_FLORES = 15
 const MIN_FLORES_LAZO = 3 // el lazo solo se puede poner a partir de 3 flores
@@ -21,11 +22,25 @@ function ordenarDesdeElCentro(lista) {
   return resultado
 }
 
-function Disena() {
-  const [cantidades, setCantidades] = useState({})
-  const [lazo, setLazo] = useState(null) // null = sin lazo
+// ['rosa', 'rosa', 'lirio'] -> { rosa: 2, lirio: 1 }
+function contar(lista) {
+  const cuenta = {}
+  lista.forEach((id) => {
+    cuenta[id] = (cuenta[id] || 0) + 1
+  })
+  return cuenta
+}
+
+// ramoInicial: lista de flores si vienes de una tarjeta de Ocasiones
+function Disena({ ramoInicial = [] }) {
+  const navigate = useNavigate()
+  const [cantidades, setCantidades] = useState(() => contar(ramoInicial))
+  // Los ramos de Ocasiones llevan lazo burdeos; si empiezas de cero, sin lazo
+  const [lazo, setLazo] = useState(ramoInicial.length ? LAZOS[0] : null)
   // Color elegido en cada flor con grupo (por ahora solo el tulipán)
-  const [colores, setColores] = useState({ tulipan: 'tulipan-rosa' })
+  const [colores, setColores] = useState({
+    tulipan: ramoInicial.find((id) => flores[id].grupo === 'tulipan') || 'tulipan-rosa',
+  })
 
   const totalFlores = Object.values(cantidades).reduce((suma, n) => suma + n, 0)
   const puedeLlevarLazo = totalFlores >= MIN_FLORES_LAZO
@@ -59,6 +74,25 @@ function Disena() {
 
   const lista = ordenarDesdeElCentro(listaPlana)
 
+  // Texto que se copia en el mensaje de Contacto
+  function encargar() {
+    const lineas = Object.entries(cantidades)
+      .filter(([, n]) => n > 0)
+      .map(([id, n]) => {
+        const flor = flores[id]
+        const nombre = flor.color ? `${flor.nombre} ${flor.color.toLowerCase()}` : flor.nombre
+        return `- ${n} × ${nombre}`
+      })
+    const texto = [
+      'Hola, quiero encargar este ramo:',
+      ...lineas,
+      `Lazo: ${lazoVisible ? lazoVisible.nombre.toLowerCase() : 'sin lazo'}`,
+      `Total: ${precio} €`,
+    ].join('\n')
+    // Vamos a Contacto con el resumen ya escrito en el mensaje
+    navigate('/contacto', { state: { mensaje: texto } })
+  }
+
   const precio = Object.entries(cantidades).reduce(
     (suma, [id, n]) => suma + flores[id].precio * n,
     0
@@ -76,7 +110,7 @@ function Disena() {
           {totalFlores === 0 ? (
             <p className="disena__vacio">Añade flores para empezar tu ramo</p>
           ) : (
-            <Ramo listaFlores={lista} colorLazo={lazoVisible ? lazoVisible.color : null} />
+            <Ramo listaFlores={lista} lazo={lazoVisible ? lazoVisible.imagen : null} />
           )}
         </div>
 
@@ -144,7 +178,7 @@ function Disena() {
             <p className="disena__precio">{precio} €</p>
           </div>
 
-          <button className="boton" disabled={totalFlores === 0}>
+          <button className="boton" disabled={totalFlores === 0} onClick={encargar}>
             Encargar ramo
           </button>
           <button className="disena__vaciar" onClick={() => {

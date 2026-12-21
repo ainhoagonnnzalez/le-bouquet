@@ -11,6 +11,9 @@
   position: relative;
   width: 100%;
   height: 100%;
+  /* Crea su propia capa: los z-index de las flores no salen del ramo
+     (así no se ponen por encima del navbar) */
+  isolation: isolate;
 }
 
 .ramo__flor {
@@ -38,9 +41,12 @@
 .ramo__lazo {
   position: absolute;
   left: 50%;
-  top: calc(var(--atado) - 2%);
-  width: 22%;
-  transform: translateX(-50%);
+  top: var(--atado);
+  width: 15%;
+  max-width: none;
+  /* el nudo está en el centro y al 27% de alto de la foto: lo ponemos en el atado */
+  transform: translate(-50%, -27%);
   z-index: 200;
-  filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.3));
+  filter: drop-shadow(0 4px 6px rgba(0, 0, 0, 0.3));
+  user-select: none;
 }

@@ -1,0 +1,76 @@
+.indice {
+  padding: 8rem 6vw;
+}
+
+.indice__titulo {
+  font-family: var(--fuente-titulos);
+  font-style: italic;
+  font-size: 1.2rem;
+  opacity: 0.6;
+  margin-bottom: 2rem;
+}
+
+.indice ol {
+  list-style: none;
+  border-top: 1px solid rgba(239, 239, 201, 0.4);
+}
+
+.indice li {
+  border-bottom: 1px solid rgba(239, 239, 201, 0.4);
+}
+
+.indice__enlace {
+  display: grid;
+  grid-template-columns: 4rem 1fr 22rem 2rem;
+  align-items: baseline;
+  gap: 1.5rem;
+  padding: 2rem 0;
+  transition: background-color 0.4s, padding 0.4s;
+}
+
+.indice__numero {
+  font-family: var(--fuente-titulos);
+  font-style: italic;
+  opacity: 0.6;
+}
+
+.indice__nombre {
+  font-family: var(--fuente-titulos);
+  font-style: italic;
+  font-size: clamp(2.2rem, 5vw, 4.5rem);
+  line-height: 1;
+}
+
+.indice__texto {
+  opacity: 0.7;
+}
+
+.indice__flecha {
+  font-size: 1.5rem;
+  transition: transform 0.4s;
+}
+
+.indice__enlace:hover {
+  background-color: var(--burdeos);
+  padding-left: 1.5rem;
+  padding-right: 1.5rem;
+}
+
+.indice__enlace:hover .indice__flecha {
+  transform: translateX(0.5rem);
+}
+
+@media (max-width: 800px) {
+  .indice__enlace {
+    grid-template-columns: 2.5rem 1fr;
+    gap: 0.5rem 1rem;
+  }
+
+  .indice__texto {
+    grid-column: 2;
+  }
+
+  .indice__flecha {
+    display: none;
+  }
+}

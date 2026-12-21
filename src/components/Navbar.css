@@ -3,7 +3,7 @@
   top: 0;
   left: 0;
   right: 0;
-  z-index: 10;
+  z-index: 1000;
   display: flex;
   justify-content: space-between;
   align-items: baseline;
@@ -82,7 +82,7 @@
 @media (max-width: 800px) {
   .navbar__hamburguesa {
     display: block;
-    z-index: 11;
+    z-index: 1001;
   }
 
   .navbar__enlaces {
@@ -113,4 +113,9 @@
   .navbar__enlaces a::after {
     display: none;
   }
+}
+
+/* Página actual: la línea fina se queda fija */
+.navbar__enlaces a.active::after {
+  transform: scaleX(1);
 }

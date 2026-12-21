@@ -20,6 +20,12 @@
   place-items: center;
 }
 
+/* En la vista grande, el ramo un poco más pequeño para que no se salga del recuadro */
+.disena__vista .ramo {
+  --tamano: 76%;
+  --atado: 70%;
+}
+
 .disena__vacio {
   font-family: var(--fuente-titulos);
   font-style: italic;

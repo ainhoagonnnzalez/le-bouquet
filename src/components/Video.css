@@ -1,0 +1,59 @@
+.video {
+  padding: 6rem 6vw 0;
+}
+
+.video__texto {
+  display: flex;
+  justify-content: space-between;
+  align-items: end;
+  gap: 2rem;
+  padding-bottom: 1.5rem;
+  margin-bottom: 2rem;
+  border-bottom: 1px solid rgba(239, 239, 201, 0.4);
+}
+
+.video__frase {
+  font-family: var(--fuente-titulos);
+  font-style: italic;
+  font-size: clamp(1.8rem, 3.5vw, 3rem);
+  line-height: 1.15;
+  max-width: 22ch;
+}
+
+.video__control {
+  background: none;
+  border: none;
+  color: inherit;
+  font-family: var(--fuente-texto);
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.25em;
+  padding-bottom: 0.2rem;
+  border-bottom: 1px solid currentColor;
+  cursor: pointer;
+  opacity: 0.7;
+}
+
+.video__control:hover {
+  opacity: 1;
+}
+
+/* Formato panorámico, como una película */
+.video__clip {
+  display: block;
+  width: 100%;
+  aspect-ratio: 21 / 9;
+  object-fit: cover;
+  background-color: #3a2321;
+}
+
+@media (max-width: 800px) {
+  .video__texto {
+    flex-direction: column;
+    align-items: start;
+  }
+
+  .video__clip {
+    aspect-ratio: 4 / 5;
+  }
+}

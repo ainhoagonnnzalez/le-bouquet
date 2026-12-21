@@ -1,0 +1,53 @@
+.pie {
+  padding: 6rem 6vw 2rem;
+}
+
+.pie__marca {
+  font-family: var(--fuente-titulos);
+  font-size: clamp(4rem, 15vw, 14rem);
+  line-height: 0.85;
+  letter-spacing: -0.04em;
+  margin-left: -0.05em;
+}
+
+.pie__marca em {
+  font-style: italic;
+}
+
+.pie__columnas {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2rem;
+  margin-top: 3rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid rgba(239, 239, 201, 0.4);
+}
+
+.pie__columnas nav {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+}
+
+.pie__columnas a:hover {
+  opacity: 0.6;
+}
+
+.pie__legal {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-top: 5rem;
+  font-size: 0.75rem;
+  opacity: 0.5;
+}
+
+@media (max-width: 800px) {
+  .pie__columnas {
+    grid-template-columns: 1fr;
+  }
+
+  .pie__legal {
+    flex-direction: column;
+  }
+}

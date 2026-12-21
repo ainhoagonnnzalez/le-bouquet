@@ -1,4 +1,5 @@
 import flores from '../data/flores'
+import Lazo from './Lazo'
 import './Ramo.css'
 
 // Número "aleatorio" pero siempre igual para la misma posición,
@@ -8,8 +9,8 @@ function azar(i) {
   return x - Math.floor(x) // entre 0 y 1
 }
 
-// colorLazo: si no se pasa, burdeos (Ocasiones). Si es null, el ramo va sin lazo.
-function Ramo({ listaFlores, colorLazo = 'var(--burdeos)' }) {
+// lazo: imagen del lazo. Si no se pasa, burdeos (Ocasiones). Si es null, el ramo va sin lazo.
+function Ramo({ listaFlores, lazo = '/lazos/lazo-burdeos.webp' }) {
   const total = listaFlores.length
   // Cuantas más flores, más se abre el abanico (con un máximo)
   const apertura = Math.min(14 + total * 7, 70)
@@ -46,14 +47,9 @@ function Ramo({ listaFlores, colorLazo = 'var(--burdeos)' }) {
         )
       })}
 
-      {/* Lazo: una cinta que abraza los tallos, con dos puntas que caen */}
-      {piezas.length > 0 && colorLazo && (
-        <svg className="ramo__lazo" viewBox="0 0 100 70" style={{ color: colorLazo }}>
-          <path d="M45 14 L30 66 L38 60 L42 68 L50 16 Z" fill="currentColor" opacity="0.85" />
-          <path d="M55 14 L70 64 L62 58 L59 67 L50 16 Z" fill="currentColor" />
-          <path d="M37 4 Q50 9 63 4 L63 18 Q50 23 37 18 Z" fill="currentColor" />
-          <path d="M37 4 Q50 9 63 4" stroke="rgba(255,255,255,0.25)" strokeWidth="0.8" fill="none" />
-        </svg>
+      {/* Lazo: solo si hay flores y un color elegido */}
+      {piezas.length > 0 && lazo && (
+        <Lazo imagen={lazo} />
       )}
     </div>
   )

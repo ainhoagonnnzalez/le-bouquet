@@ -1,0 +1,132 @@
+.contacto {
+  padding: 8rem 6vw;
+  background-color: var(--crema);
+  color: var(--burdeos);
+}
+
+.contacto__contenido {
+  display: grid;
+  grid-template-columns: 1fr 1.6fr;
+  gap: 6rem;
+  align-items: start;
+}
+
+.contacto__intro {
+  font-family: var(--fuente-titulos);
+  font-style: italic;
+  font-size: 1.8rem;
+  line-height: 1.2;
+  max-width: 20ch;
+  margin-bottom: 3rem;
+}
+
+.contacto__info dl {
+  display: grid;
+  gap: 0.3rem;
+}
+
+.contacto__info dt {
+  margin-top: 1.4rem;
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.25em;
+}
+
+.contacto__info dd a {
+  border-bottom: 1px solid currentColor;
+}
+
+/* ---- Formulario: solo una línea fina debajo de cada campo ---- */
+.formulario {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2.2rem 2.5rem;
+}
+
+.campo {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.campo--ancho {
+  grid-column: 1 / -1;
+}
+
+.campo__etiqueta {
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.2em;
+}
+
+.campo input,
+.campo select,
+.campo textarea {
+  width: 100%;
+  padding: 0.6rem 0;
+  background: none;
+  border: none;
+  border-bottom: 1px solid rgba(100, 0, 23, 0.35);
+  border-radius: 0;
+  color: inherit;
+  font-family: var(--fuente-titulos);
+  font-size: 1.4rem;
+  outline: none;
+  transition: border-color 0.3s;
+  appearance: none;
+}
+
+.campo textarea {
+  resize: vertical;
+  font-size: 1.2rem;
+  line-height: 1.5;
+}
+
+.campo input:focus,
+.campo select:focus,
+.campo textarea:focus {
+  border-bottom-color: var(--burdeos);
+}
+
+.campo--error input,
+.campo--error textarea {
+  border-bottom-color: #b3261e;
+}
+
+.campo__error {
+  font-size: 0.8rem;
+  color: #b3261e;
+}
+
+.formulario__enviar {
+  grid-column: 1 / -1;
+  justify-self: start;
+}
+
+.contacto__gracias {
+  padding-top: 1rem;
+  border-top: 1px solid currentColor;
+}
+
+.contacto__gracias-titulo {
+  font-family: var(--fuente-titulos);
+  font-style: italic;
+  font-size: clamp(2.5rem, 5vw, 4rem);
+  line-height: 1.1;
+  margin-bottom: 1rem;
+}
+
+.contacto__gracias .boton {
+  margin-top: 2.5rem;
+}
+
+@media (max-width: 800px) {
+  .contacto__contenido {
+    grid-template-columns: 1fr;
+    gap: 3rem;
+  }
+
+  .formulario {
+    grid-template-columns: 1fr;
+  }
+}
