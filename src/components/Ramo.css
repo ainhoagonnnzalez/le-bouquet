@@ -1,0 +1,46 @@
+/*
+  Cómo se monta el ramo:
+  - Todas las flores comparten un punto de atado (--atado), donde va el lazo.
+  - Cada flor gira alrededor de un punto de su tallo (al 78% de su altura).
+    Así los tallos se cruzan en el lazo y por debajo se abren al revés,
+    como en un ramo de verdad.
+*/
+.ramo {
+  --atado: 70%;   /* altura del lazo, desde arriba */
+  --tamano: 78%;  /* altura de una flor "normal" respecto al ramo */
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+
+.ramo__flor {
+  position: absolute;
+  left: 50%;
+  height: calc(var(--tamano) * var(--alto));
+  width: auto;
+  max-width: none;
+  /* que el punto de giro (78% de la flor) caiga justo en el atado */
+  top: calc(var(--atado) - var(--tamano) * var(--alto) * 0.78);
+  transform-origin: 50% 78%;
+  transform: translateX(-50%) rotate(var(--giro));
+  filter: drop-shadow(0 6px 10px rgba(0, 0, 0, 0.25));
+  user-select: none;
+  animation: brotar 0.7s ease-out backwards;
+}
+
+@keyframes brotar {
+  from {
+    opacity: 0;
+    transform: translateX(-50%) rotate(0deg) scale(0.6);
+  }
+}
+
+.ramo__lazo {
+  position: absolute;
+  left: 50%;
+  top: calc(var(--atado) - 2%);
+  width: 22%;
+  transform: translateX(-50%);
+  z-index: 200;
+  filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.3));
+}

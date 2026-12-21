@@ -1,0 +1,68 @@
+.hero {
+  position: relative;
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  text-align: center;
+  overflow: hidden; /* que no se vea el borde de la foto al moverse */
+}
+
+.hero__fondo {
+  position: absolute;
+  inset: 0;
+  background-image: url('/hero.jpg');
+  background-size: cover;
+  background-position: center;
+  transition: transform 0.6s ease-out;
+}
+
+/* Velo oscuro para que el texto se lea */
+.hero__capa {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to bottom,
+    rgba(47, 27, 26, 0.4),
+    rgba(47, 27, 26, 0.85)
+  );
+}
+
+.hero__texto {
+  position: relative; /* por encima de la foto y el velo */
+  padding: 0 1.5rem;
+}
+
+.hero__antetitulo {
+  text-transform: uppercase;
+  letter-spacing: 0.35em;
+  font-size: 0.8rem;
+}
+
+.hero h1 {
+  font-size: clamp(4rem, 12vw, 10rem);
+  margin: 0.5rem 0 1rem;
+}
+
+.hero__lema {
+  font-size: 1.2rem;
+  margin-bottom: 2.5rem;
+  opacity: 0.85;
+}
+
+.boton {
+  padding: 0.9rem 2.2rem;
+  background: none;
+  color: var(--crema);
+  font-family: var(--fuente-texto);
+  font-size: 1rem;
+  border: 1px solid var(--crema);
+  border-radius: 999px;
+  letter-spacing: 0.1em;
+  cursor: pointer;
+  transition: background-color 0.3s, color 0.3s;
+}
+
+.boton:hover {
+  background-color: var(--crema);
+  color: var(--burdeos);
+}

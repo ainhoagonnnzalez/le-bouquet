@@ -1,0 +1,116 @@
+.navbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 10;
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  padding: 1.8rem 6vw;
+  border-bottom: 1px solid transparent;
+  transition: background-color 0.4s, padding 0.4s, border-color 0.4s;
+}
+
+.navbar--fondo {
+  background-color: var(--cacao);
+  border-bottom-color: rgba(239, 239, 201, 0.2);
+  padding: 1.1rem 6vw;
+}
+
+.navbar__logo {
+  font-family: var(--fuente-titulos);
+  font-size: 1.6rem;
+  letter-spacing: 0.01em;
+}
+
+.navbar__logo em {
+  font-style: italic;
+}
+
+.navbar__enlaces {
+  display: flex;
+  gap: 2.8rem;
+}
+
+.navbar__enlaces a {
+  position: relative;
+  font-size: 0.9rem;
+  letter-spacing: 0.02em;
+}
+
+.navbar__numero {
+  font-family: var(--fuente-titulos);
+  font-style: italic;
+  font-size: 0.8rem;
+  opacity: 0.6;
+  margin-right: 0.4rem;
+}
+
+/* Línea fina que crece al pasar el ratón */
+.navbar__enlaces a::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: -4px;
+  width: 100%;
+  height: 1px;
+  background-color: currentColor;
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: transform 0.4s ease;
+}
+
+.navbar__enlaces a:hover::after {
+  transform: scaleX(1);
+  transform-origin: left;
+}
+
+.navbar__hamburguesa {
+  display: none;
+  background: none;
+  border: none;
+  color: var(--crema);
+  font-family: var(--fuente-texto);
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.2em;
+  cursor: pointer;
+}
+
+/* Móvil */
+@media (max-width: 800px) {
+  .navbar__hamburguesa {
+    display: block;
+    z-index: 11;
+  }
+
+  .navbar__enlaces {
+    position: fixed;
+    inset: 0;
+    flex-direction: column;
+    justify-content: center;
+    gap: 1.5rem;
+    padding: 0 6vw;
+    background-color: var(--cacao);
+    transform: translateY(-100%);
+    transition: transform 0.5s ease;
+  }
+
+  .navbar__enlaces--abierto {
+    transform: translateY(0);
+  }
+
+  .navbar__enlaces a {
+    font-family: var(--fuente-titulos);
+    font-style: italic;
+    font-size: 2.8rem;
+    line-height: 1.1;
+    padding-bottom: 1rem;
+    border-bottom: 1px solid rgba(239, 239, 201, 0.2);
+  }
+
+  .navbar__enlaces a::after {
+    display: none;
+  }
+}

@@ -1,0 +1,70 @@
+.hero {
+  position: relative;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 0 6vw 5vh;
+  overflow: hidden; /* que no se vea el borde de la foto al moverse */
+}
+
+.hero__fondo {
+  position: absolute;
+  inset: 0;
+  background-image: url('/hero.jpg');
+  background-size: cover;
+  background-position: center;
+  transition: transform 0.6s ease-out;
+}
+
+/* Velo plano (sin degradado) para que el texto se lea */
+.hero__capa {
+  position: absolute;
+  inset: 0;
+  background-color: rgba(47, 27, 26, 0.45);
+}
+
+.hero__texto {
+  position: relative; /* por encima de la foto y el velo */
+}
+
+/* El nombre ocupa casi todo el ancho, como la portada de una revista */
+.hero h1 {
+  font-style: normal;
+  font-size: clamp(5rem, 19vw, 19rem);
+  line-height: 0.82;
+  letter-spacing: -0.04em;
+  margin-left: -0.05em;
+}
+
+.hero h1 em {
+  font-style: italic;
+}
+
+.hero__pie {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 2rem;
+  align-items: end;
+  margin-top: 4rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid rgba(239, 239, 201, 0.5);
+}
+
+.hero__lema {
+  font-family: var(--fuente-titulos);
+  font-style: italic;
+  font-size: clamp(1.4rem, 2.5vw, 2rem);
+  line-height: 1.2;
+  max-width: 22ch;
+}
+
+@media (max-width: 800px) {
+  .hero__pie {
+    grid-template-columns: 1fr;
+  }
+
+  .hero__pie .boton {
+    justify-self: start;
+  }
+}

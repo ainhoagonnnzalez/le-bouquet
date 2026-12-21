@@ -1,0 +1,139 @@
+.disena {
+  padding: 8rem 6vw;
+  text-align: center;
+  background-color: #261615;
+}
+
+.disena__contenido {
+  display: grid;
+  grid-template-columns: 1.3fr 1fr;
+  gap: 3rem;
+  align-items: center;
+  text-align: left;
+}
+
+.disena__vista {
+  position: relative;
+  height: 560px;
+  border-radius: 16px;
+  background: radial-gradient(circle at 50% 40%, #4a2c2a, var(--cacao));
+  display: grid;
+  place-items: center;
+}
+
+.disena__vacio {
+  font-family: var(--fuente-titulos);
+  font-style: italic;
+  font-size: 1.6rem;
+  opacity: 0.6;
+}
+
+.disena__panel h3 {
+  font-size: 1.8rem;
+  margin: 1.5rem 0 1rem;
+}
+
+.disena__flores {
+  list-style: none;
+}
+
+.disena__flores li {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.7rem 0;
+  border-bottom: 1px solid rgba(239, 239, 201, 0.15);
+}
+
+.disena__flores small {
+  opacity: 0.6;
+  margin-left: 0.5rem;
+}
+
+.contador {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.contador span {
+  min-width: 1.2rem;
+  text-align: center;
+}
+
+.contador button {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  border: 1px solid var(--crema);
+  background: none;
+  color: var(--crema);
+  font-size: 1.1rem;
+  cursor: pointer;
+  transition: background-color 0.2s, color 0.2s;
+}
+
+.contador button:hover {
+  background-color: var(--crema);
+  color: var(--burdeos);
+}
+
+.disena__lazos {
+  display: flex;
+  gap: 1rem;
+}
+
+.muestra {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  border: 2px solid transparent;
+  cursor: pointer;
+  outline: 1px solid rgba(239, 239, 201, 0.3);
+  transition: transform 0.2s;
+}
+
+.muestra--activa {
+  border-color: var(--cacao);
+  outline: 2px solid var(--crema);
+  transform: scale(1.1);
+}
+
+.disena__total {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin: 2rem 0 1.5rem;
+}
+
+.disena__precio {
+  font-family: var(--fuente-titulos);
+  font-size: 2.5rem;
+}
+
+.boton:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.disena__vaciar {
+  display: block;
+  margin-top: 1rem;
+  background: none;
+  border: none;
+  color: var(--crema);
+  opacity: 0.6;
+  text-decoration: underline;
+  cursor: pointer;
+  font-family: var(--fuente-texto);
+}
+
+@media (max-width: 800px) {
+  .disena__contenido {
+    grid-template-columns: 1fr;
+  }
+
+  .disena__vista {
+    height: 420px;
+  }
+}
