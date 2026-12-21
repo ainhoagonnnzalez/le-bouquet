@@ -56,8 +56,8 @@ html {
   grid-template-columns: auto 1fr;
   gap: 2rem;
   align-items: end;
-  padding-bottom: 2rem;
-  margin-bottom: 4rem;
+  padding-bottom: 1.5rem;
+  margin-bottom: 3rem;
   border-bottom: 1px solid currentColor;
   text-align: left;
 }
@@ -69,7 +69,7 @@ html {
 }
 
 .cabecera h2 {
-  font-size: clamp(3rem, 8vw, 7rem);
+  font-size: clamp(2.8rem, 5.5vw, 5rem);
   font-weight: 400;
   letter-spacing: -0.02em;
 }

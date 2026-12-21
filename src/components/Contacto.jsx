@@ -96,7 +96,7 @@ function Contacto({ mensajeInicial = '' }) {
               <input name="fecha" type="date" min={hoy} value={datos.fecha} onChange={cambiar} />
             </Campo>
             <Campo etiqueta="Mensaje" error={errores.mensaje} ancho>
-              <textarea name="mensaje" rows="6" value={datos.mensaje} onChange={cambiar} />
+              <textarea name="mensaje" rows="5" value={datos.mensaje} onChange={cambiar} />
             </Campo>
             <button className="boton formulario__enviar" type="submit">Enviar</button>
           </form>
